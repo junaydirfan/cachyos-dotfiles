@@ -12,3 +12,4 @@ gtk-sound-theme-name="ocean"
 gtk-icon-theme-name="YAMIS"
 gtk-font-name="Helvetica,  10"
 
+gtk-modules=appmenu-gtk-module
