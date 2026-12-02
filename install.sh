@@ -355,17 +355,29 @@ launchers_for_this_pc() {
     printf '%s\n' "${kept#,}"
 }
 
-# The dock and widgets live on the second screen of the three-monitor original.
-# With fewer than three monitors, swap screens 0 and 1 so they land on the main one.
+# The desktop widgets live on the second screen of the three-monitor original.
+# With fewer than three monitors, swap screens 0 and 1 so they land on the main one,
+# and move every panel there too. A panel's widgets always follow the panel.
 render_layout() {
     # render_layout <monitor count> <activity id> <home folder>
-    local swap='s/^$/&/'
-    if [ "$1" -lt 3 ]; then
-        swap='s/^lastScreen=0$/lastScreen=@ONE@/; s/^lastScreen=1$/lastScreen=0/; s/^lastScreen=@ONE@$/lastScreen=1/'
-    fi
-    sed -e "$swap" -e "s#@HOME@#$3#g" -e "s#@ACTIVITY@#$2#g" \
-        -e "s#^launchers=.*#launchers=$(launchers_for_this_pc)#" \
-        "$repo/plasma/plasma-org.kde.plasma.desktop-appletsrc"
+    local file="$repo/plasma/plasma-org.kde.plasma.desktop-appletsrc"
+    awk -v few="$(($1 < 3))" '
+        NR == FNR {
+            if (/^\[/) top = /^\[Containments\]\[[0-9]+\]$/ ? $0 : ""
+            else if (top != "" && /^lastScreen=/) screen[top] = substr($0, 12)
+            else if (top != "" && $0 == "plugin=org.kde.panel") panel[top] = 1
+            next
+        }
+        /^\[/ { split($0, p, "]"); owner = p[1] "]" p[2] "]" }
+        /^lastScreen=/ {
+            s = substr($0, 12)
+            if (owner in panel) s = few ? 0 : screen[owner]
+            else if (few && s < 2) s = 1 - s
+            $0 = "lastScreen=" s
+        }
+        { print }' "$file" "$file" |
+        sed -e "s#@HOME@#$3#g" -e "s#@ACTIVITY@#$2#g" \
+            -e "s#^launchers=.*#launchers=$(launchers_for_this_pc)#"
 }
 
 missing_widgets() {

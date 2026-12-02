@@ -173,12 +173,16 @@ check "later themes still install" test -f "$work/broken/home/.local/share/icons
 # Panel layout
 for pc_name in amd legion; do on "$pc_name" --plasma >/dev/null 2>&1; done
 file=".config/plasma-org.kde.plasma.desktop-appletsrc"
-panel_screen() { awk '/^\[Containments\]\[778\]$/{on=1;next} /^\[/{on=0} on&&/^lastScreen=/{print substr($0,12)}' "$1"; }
-check "one monitor: dock on the main screen" test "$(panel_screen "$work/amd/home/$file")" = 0
-check "three monitors: dock on the middle screen" test "$(panel_screen "$work/legion/home/$file")" = 1
-tray_screen() { awk '/^\[Containments\]\[778\]\[Applets\]\[783\]$/{on=1;next} /^\[/{on=0} on&&/^lastScreen=/{print substr($0,12)}' "$1"; }
-check "one monitor: tray follows the dock" test "$(tray_screen "$work/amd/home/$file")" = 0
-check "three monitors: tray follows the dock" test "$(tray_screen "$work/legion/home/$file")" = 1
+# panel_screens <file> [top]: the screens panels use, with "top" only the panels themselves, not their widgets
+panel_screens() {
+    awk -v top="${2:-}" '/^\[/{split($0,p,"]"); o=p[1]"]"p[2]"]"; head=($0==o)}
+        /^lastScreen=/&&(head||!top){s[o]=s[o]" "substr($0,12)} $0=="plugin=org.kde.panel"{pan[o]=1}
+        END{for(o in pan) print s[o]}' "$1" | xargs -n1 | sort -u | xargs
+}
+check "the layout has panels" test -n "$(panel_screens "$repo/plasma/plasma-org.kde.plasma.desktop-appletsrc" top)"
+check "one monitor: panels on the main screen" test "$(panel_screens "$work/amd/home/$file")" = 0
+check "three monitors: panels stay put" test "$(panel_screens "$work/legion/home/$file" top)" = "$(panel_screens "$repo/plasma/plasma-org.kde.plasma.desktop-appletsrc" top)"
+check "three monitors: panel widgets follow their panel" test "$(panel_screens "$work/legion/home/$file")" = "$(panel_screens "$work/legion/home/$file" top)"
 check "placeholders are filled in" bash -c "! grep -q '@HOME@\|@ACTIVITY@\|@ONE@' '$work/amd/home/$file'"
 check "shortcuts for missing apps are dropped" bash -c "! grep -q 'com.spotify.Client' '$work/amd/home/$file'"
 check "the file manager shortcut stays" grep -q 'preferred://filemanager' "$work/amd/home/$file"
