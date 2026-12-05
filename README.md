@@ -52,7 +52,7 @@
 | --- | --- |
 | **Look** | [Layan](https://github.com/vinceliuice/Layan-kde) theme and window frames, [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set) monochrome icons, [WhiteSur](https://github.com/vinceliuice/WhiteSur-cursors) cursors |
 | **Dock** | A floating, near-black dock with blur, built with [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) |
-| **Desktop widgets** | Clock, weather, audio visualizer, system stats, media player and Discord voice |
+| **Desktop widgets** | Glance (weather, a world clock, a dot-matrix audio visualizer and system stats on frosted-glass cards), media player and Discord voice |
 | **Apps and tools** | fish, Alacritty, Konsole, fastfetch, cava, Zed, micro and Dolphin, all configured |
 | **Packages** | Optional groups for desktop, apps, development and gaming, plus GPU and device extras that match your PC |
 
@@ -214,9 +214,8 @@ Themes and widgets belong to their authors and keep their own licenses:
 
 - [Layan](https://github.com/vinceliuice/Layan-kde) and [WhiteSur cursors](https://github.com/vinceliuice/WhiteSur-cursors) by vinceliuice. The installer makes the line Layan draws on the panel under an open widget white instead of blue
 - [YAMIS](https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set) by dirn
-- [ClearClock](https://github.com/qewer33/ClearClock), [KVitals](https://github.com/yassine20011/kvitals),
-  [Nothing KDE Widgets](https://github.com/jaxparrow07/nothing-kde-widgets),
-  [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) and [Plasma Audio Visualizer](https://github.com/luisbocanegra/plasma-audio-visualizer)
+- [ClearClock](https://github.com/qewer33/ClearClock), [Nothing KDE Widgets](https://github.com/jaxparrow07/nothing-kde-widgets)
+  and [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer)
 - Wallpapers are photos from [Pexels](https://www.pexels.com/license/) by Sonny and Seven Storm Photography, and aren't covered by this repo's MIT license
 
 My own files are under the [MIT License](LICENSE).

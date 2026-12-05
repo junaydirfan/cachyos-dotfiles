@@ -2,6 +2,7 @@ alacritty
 brave-bin
 btop
 cava
+python-websockets
 discord
 fastfetch
 firefox

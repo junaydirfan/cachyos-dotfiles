@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Id": "org.cachyos.glance",
+        "Name": "Glance",
+        "Description": "Weather, a world clock and system stats on frosted-glass cards",
+        "Icon": "weather-few-clouds",
+        "Category": "Date and Time",
+        "Version": "1.0",
+        "License": "MIT"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

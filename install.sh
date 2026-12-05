@@ -11,9 +11,8 @@ failures=()
 only=""
 do_packages=0 do_themes=0 do_dotfiles=0 do_plasma=0 do_hardware=0 do_detect=0 do_undo=0
 components="shell terminal editors audio desktop shortcuts"
-required_widgets="com.jaxparrow07.nothingkdewidgets.media com.jaxparrow07.nothingkdewidgets.weather
-luisbocanegra.audio.visualizer luisbocanegra.panel.colorizer org.kde.plasma.clearclock
-org.kde.plasma.kvitals org.cachyos.discordvoice"
+required_widgets="com.jaxparrow07.nothingkdewidgets.media luisbocanegra.panel.colorizer
+org.kde.plasma.clearclock org.cachyos.discordvoice org.cachyos.glance"
 # Let the tests stand in for the system and the theme list. Unset on real runs.
 sysroot="${DOTFILES_SYSROOT:-}"
 sources="${DOTFILES_SOURCES:-$repo/themes/sources.tsv}"
@@ -258,13 +257,15 @@ install_themes() {
             *) warn "unknown kind '$kind' for $name" ;;
         esac
     done 3< "$sources"
-    # Stored here rather than fetched. widgets/discord-voice/setup.sh connects it.
-    say "Discord Voice"
-    if [ "$dry_run" -eq 1 ]; then
-        printf 'would install widgets/discord-voice\n'
-    else
-        install_widget "$repo/widgets/discord-voice/package" || failed "couldn't install Discord Voice"
-    fi
+    # Stored here rather than fetched. widgets/discord-voice/setup.sh connects Discord Voice.
+    for name in discord-voice glance; do
+        say "Widget: $name"
+        if [ "$dry_run" -eq 1 ]; then
+            printf 'would install widgets/%s\n' "$name"
+        else
+            install_widget "$repo/widgets/$name/package" || failed "couldn't install widgets/$name"
+        fi
+    done
 }
 
 component_of() {

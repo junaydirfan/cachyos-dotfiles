@@ -236,7 +236,7 @@ PlasmoidItem {
             repeat: true
             triggeredOnStart: true
             onTriggered: {
-                const origin = card.mapToItem(wallpaperCopy, 0, 0);
+                const origin = root.desktop ? card.mapToItem(root.desktop, 0, 0) : Qt.point(0, 0);
                 backdrop.sourceRect = Qt.rect(origin.x, origin.y, card.width, card.height);
             }
         }
