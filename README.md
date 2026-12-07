@@ -20,8 +20,6 @@
 
 <img src="docs/screenshots/desktop2.png" alt="A clean desktop with the top bar and floating dock over a black and white wallpaper of a skyscraper" width="100%">
 
-<img src="docs/screenshots/start-pre.png" width="100%">
-
 <table>
   <tr>
     <td width="50%" valign="top">
