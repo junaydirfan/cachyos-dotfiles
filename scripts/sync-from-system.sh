@@ -43,6 +43,9 @@ copy .config/micro/settings.json
 copy .config/cava/themes
 copy .config/cava/shaders
 copy .config/systemd/user/plasma-plasmashell.service.d/clock-format.conf
+# Enables ydotoold, so Handy pastes through uinput instead of the flaky Xwayland XTest path.
+copy .config/systemd/user/default.target.wants/ydotool.service
+copy .config/systemd/user/ydotool.service.d/boot-race.conf
 
 # Only CachyOS ships this file, so don't fail without it.
 sed -i -E 's#^source (/usr/share/cachyos-fish-config/.*)$#test -f \1; and source \1#' \

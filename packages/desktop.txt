@@ -31,3 +31,4 @@ spectacle
 ttf-meslo-nerd
 wl-clipboard
 xsettingsd
+ydotool
