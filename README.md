@@ -16,9 +16,9 @@
 
 ## Screenshots
 
-<img src="docs/screenshots/desktop-pr.png" alt="The full desktop, with the floating dock, the open Nothing island, large clock, audio visualizer, weather and Discord voice widgets over a black and white wallpaper" width="100%">
+<img src="docs/screenshots/desktop.png" alt="The desktop with the Nothing island at the top and a column of Glance widgets on the right: weather, two world clocks, audio visualizer, system stats and Discord voice, over a black and white wallpaper of balconies" width="100%">
 
-<sub>The full desktop, with personal details blurred.</sub>
+<img src="docs/screenshots/desktop2.png" alt="A clean desktop with the top bar and floating dock over a black and white wallpaper of a skyscraper" width="100%">
 
 <img src="docs/screenshots/start-pre.png" width="100%">
 
